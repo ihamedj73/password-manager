@@ -1,0 +1,156 @@
+:root {
+  --color-white: #fff;
+
+  --color-primary-500: #f88d4e;
+  --color-primary-500-30: rgba(248, 140, 78, 0.3);
+  --color-primary-600: #e2590a;
+  --color-primary-700: #b4480a;
+
+  --color-gray-100: #eee;
+  --color-gray-200: #ccc;
+  --color-gray-400: #888;
+  --color-gray-500: #444;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+  outline: none;
+}
+
+*:focus {
+  box-shadow: 0 0 0 0.2rem var(--color-gray-500);
+}
+
+html {
+  font-family: inter, sans-serif;
+  font-size: 62.5%;
+}
+
+body {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-500);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.btn {
+  background: none;
+  outline: none;
+  border: none;
+  font-weight: 500;
+}
+
+.btn-primary {
+  padding: 0.8rem 0.4rem;
+  border-radius: 5rem;
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+  font-size: 1.8rem;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  box-shadow: 0 0 0 0;
+  background-color: var(--color-primary-700);
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-gray-400);
+  padding: 0.4rem 0.8rem;
+  border-radius: 10rem;
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background-color: var(--color-gray-100);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 0;
+}
+
+.title {
+  font-size: 4rem;
+  font-weight: 800;
+}
+
+.form-container {
+  background-color: var(--color-white);
+  max-width: 120rem;
+  margin: 0 auto;
+  border-radius: 2rem;
+  border: 1px solid var(--color-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.2rem 0;
+  box-shadow:
+    inset 4px 4px 16px var(--color-primary-500-30),
+    inset -4px -4px 16px var(--color-primary-500-30);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  justify-items: start;
+  gap: 2.4rem;
+}
+
+.btn-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.btn-input-container button {
+  align-self: flex-end;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.input {
+  background-color: var(--color-gray-100);
+  border: 1px solid var(--color-gray-400);
+  padding: 0.6rem 1rem;
+  font-size: 1.6rem;
+  border-radius: 5rem;
+  transition: all 0.3s;
+  outline: none;
+}
+
+.input:focus,
+.input:hover {
+  background: var(--color-white);
+  box-shadow: 0 0 0 0.2rem var(--color-gray-500);
+}
+
+.password-container {
+  position: relative;
+
+  display: flex;
+}
+
+.password-container input {
+  flex-basis: 100%;
+}
+
+.btn-pass {
+  position: absolute;
+  top: 50%;
+  right: 1.2rem;
+  transform: translateY(-50%);
+}
