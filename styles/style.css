@@ -203,3 +203,51 @@ ul {
   visibility: hidden;
   transform: translate(5rem);
 }
+
+@media (max-width: 82em) {
+  .title {
+    font-size: 3rem;
+  }
+
+  .form-container {
+    max-width: 90rem;
+  }
+}
+
+@media (max-width: 59em) {
+  .form-container {
+    max-width: 70rem;
+  }
+}
+@media (max-width: 46em) {
+  .title {
+    font-size: 2rem;
+  }
+  .form-container {
+    max-width: 50rem;
+  }
+}
+@media (max-width: 33em) {
+  body {
+    font-size: 1.4rem;
+  }
+  .title {
+    font-size: 1.8rem;
+  }
+  .form-container {
+    max-width: 40rem;
+    padding: 3.2rem;
+  }
+  .btn-primary {
+    font-size: 1.6rem;
+  }
+  .btn-secondary {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 27em) {
+  .form-container {
+    margin: 0 2.4rem;
+  }
+}
