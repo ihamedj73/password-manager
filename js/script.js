@@ -20,15 +20,53 @@ const btnToastClose = document.querySelector(".toast-close");
 const generatePassword = function () {
   const numbers = "123456789".split("");
   const esChars = "!#$%&()*+".split("");
-  const strings = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".split(
-    "",
-  );
-  const allChars = strings.concat(numbers, esChars);
+  const lowerStr = "abcdefghijklmnopqrstuvwxyz".split("");
+  const upperStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  const allChars = upperStr.concat(numbers, esChars, lowerStr);
 
-  const passList = [];
-  for (let i = 0; i <= 12; i++) {
-    const randomNumber = Math.trunc(Math.random() * allChars.length);
-    passList.push(allChars[randomNumber]);
+  let passList = [];
+  while (true) {
+    for (let i = 0; i <= 12; i++) {
+      const randomNumber = Math.trunc(Math.random() * allChars.length);
+      passList.push(allChars[randomNumber]);
+    }
+
+    let isNum = false;
+    for (const num of numbers) {
+      if (passList.includes(num)) {
+        isNum = true;
+        break;
+      }
+    }
+
+    let isEsChar = false;
+    for (const esChar of esChars) {
+      if (passList.includes(esChar)) {
+        isEsChar = true;
+        break;
+      }
+    }
+
+    let isLower = false;
+    for (const lowerChar of lowerStr) {
+      if (passList.includes(lowerChar)) {
+        isLower = true;
+        break;
+      }
+    }
+
+    let isUpper = false;
+    for (const upperChar of upperStr) {
+      if (passList.includes(upperChar)) {
+        isUpper = true;
+        break;
+      }
+    }
+    if (isNum && isEsChar && isLower && isUpper) {
+      break;
+    } else {
+      passList = [];
+    }
   }
 
   return passList.join("");
