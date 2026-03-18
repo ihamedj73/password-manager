@@ -31,42 +31,20 @@ const generatePassword = function () {
       passList.push(allChars[randomNumber]);
     }
 
-    let isNum = false;
-    for (const num of numbers) {
-      if (passList.includes(num)) {
-        isNum = true;
-        break;
-      }
-    }
+    // check there is at least one number in passList
+    let isNum = numbers.some((num) => passList.includes(num));
 
-    let isEsChar = false;
-    for (const esChar of esChars) {
-      if (passList.includes(esChar)) {
-        isEsChar = true;
-        break;
-      }
-    }
+    // Check there is at leas one especial character in PassList
+    let isEsChar = esChars.some((char) => passList.includes(char));
 
-    let isLower = false;
-    for (const lowerChar of lowerStr) {
-      if (passList.includes(lowerChar)) {
-        isLower = true;
-        break;
-      }
-    }
+    // Check there is at leas one loser character in PassList
+    let isLower = lowerStr.some((char) => passList.includes(char));
 
-    let isUpper = false;
-    for (const upperChar of upperStr) {
-      if (passList.includes(upperChar)) {
-        isUpper = true;
-        break;
-      }
-    }
-    if (isNum && isEsChar && isLower && isUpper) {
-      break;
-    } else {
-      passList = [];
-    }
+    // Check there is at leas one upper character in PassList
+    let isUpper = upperStr.some((char) => passList.includes(char));
+
+    if (isNum && isEsChar && isLower && isUpper) break;
+    else passList = [];
   }
 
   return passList.join("");
