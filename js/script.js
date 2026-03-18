@@ -1,8 +1,5 @@
 "use strict";
 
-// 1. get form data
-// 2. check is searching or creating
-
 // SELECTORS
 const formEl = document.querySelector("form");
 const accountEl = document.getElementById("account");
@@ -13,6 +10,7 @@ const btnPass = document.querySelector(".btn-pass");
 const btnGenPass = document.getElementById("generate-password");
 const btnSaveAccount = document.getElementById("save-account");
 const toastEl = document.querySelector(".toast");
+const toastContentEl = document.getElementById("toast-content");
 const btnToastClose = document.querySelector(".toast-close");
 
 // functions
@@ -77,8 +75,11 @@ function handleSaveAccount() {
   const secrets = getSecrets();
   secrets.push(data);
   setSecrets(secrets);
-
   resetFields();
+  const html = `
+    <div class="toast-success">New account added</div>
+  `;
+  toast(html);
 }
 
 const searchAccount = function () {
@@ -92,18 +93,44 @@ const searchAccount = function () {
     .filter((sec) => sec.account === account && sec.website === website)
     .at(0);
 
-  console.log(secrets);
-  console.log(secret);
-
   if (secret) {
     navigator.clipboard.writeText(secret.password);
-    toastEl.classList.remove("hidden");
-    document.getElementById("account-info").textContent = secret.account;
-    document.getElementById("website-info").textContent = secret.website;
-    document.getElementById("password-info").textContent = secret.password;
+    const html = `
+      <ul class="account-list">
+        <li class="account-list-item">
+          <span>Account</span> <span id="account-info">${secret.account}</span>
+        </li>
+        <li class="account-list-item">
+          <span>Website</span> <span id="website-info">${secret.website}</span>
+        </li>
+        <li class="account-list-item">
+          <span>password</span> <span id="password-info">${secret.password}</span>
+        </li>
+      </ul>
+    `;
+    toast(html);
   } else {
-    alert("The Account you looking for doesn't exist.");
+    const html = `
+      <div class="toast-warning">
+        The Account you looking for doesn't exist.
+      </div>
+    `;
+    toast(html);
   }
+};
+
+const toast = function (contentHtml) {
+  toastEl.classList.remove("hidden");
+  toastContentEl.innerHTML = "";
+  toastContentEl.insertAdjacentHTML("afterbegin", contentHtml);
+
+  setTimeout(function () {
+    closeToast();
+  }, 5000);
+};
+
+const closeToast = function () {
+  toastEl.classList.add("hidden");
 };
 
 // EVENT LISTENERS
@@ -123,10 +150,14 @@ btnSearch.addEventListener("click", function () {
   searchAccount();
 });
 
-btnToastClose.addEventListener("click", function () {
-  toastEl.classList.add("hidden");
-});
+btnToastClose.addEventListener("click", closeToast);
 
 btnPass.addEventListener("click", function () {
   passwordEl.type = passwordEl.type === "password" ? "text" : "password";
+});
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && !toastEl.classList.contains("hidden")) {
+    closeToast();
+  }
 });

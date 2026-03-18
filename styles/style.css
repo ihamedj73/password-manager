@@ -10,6 +10,8 @@
   --color-gray-200: #ccc;
   --color-gray-400: #888;
   --color-gray-500: #444;
+
+  --color-green-500: #4ef868;
 }
 
 *,
@@ -203,6 +205,18 @@ ul {
   visibility: hidden;
   transform: translate(5rem);
 }
+
+.toast-warning {
+  padding: 1.2rem 2.4rem;
+  border-left: 3px solid var(--color-primary-500);
+}
+
+.toast-success {
+  padding: 1.2rem 2.4rem;
+  border-left: 3px solid var(--color-green-500);
+}
+
+/* Responsive */
 
 @media (max-width: 82em) {
   .title {
