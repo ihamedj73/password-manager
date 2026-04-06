@@ -12,6 +12,8 @@
   --color-gray-500: #444;
 
   --color-green-500: #4ef868;
+  --color-green-600: #1c862c;
+  --color-blue-600: #2d3bd4;
 }
 
 *,
@@ -53,7 +55,7 @@ ul {
 }
 
 .btn-primary {
-  padding: 0.8rem 0.4rem;
+  padding: 0.8rem 1.6rem;
   border-radius: 5rem;
   background-color: var(--color-primary-600);
   color: var(--color-white);
@@ -69,7 +71,7 @@ ul {
 
 .btn-secondary {
   border: 1px solid var(--color-gray-400);
-  padding: 0.4rem 0.8rem;
+  padding: 0.8rem 1.6rem;
   border-radius: 10rem;
   transition: all 0.3s;
   font-size: 1.6rem;
@@ -96,15 +98,51 @@ ul {
   background-color: var(--color-white);
   max-width: 120rem;
   margin: 0 auto;
+
   border-radius: 2rem;
   border: 1px solid var(--color-gray-200);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4.2rem 0;
+  padding: 4.2rem;
   box-shadow:
     inset 4px 4px 16px var(--color-primary-500-30),
     inset -4px -4px 16px var(--color-primary-500-30);
+  position: relative;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.2rem;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.tabs__create-account {
+  padding: 0.8rem 1.6rem;
+  border-radius: 5rem;
+  background-color: var(--color-green-600);
+  color: var(--color-white);
+  font-size: 1.8rem;
+  transition: all 0.3s;
+
+  filter: grayscale(1);
+}
+
+.tabs__get-edit-account {
+  padding: 0.8rem 1.6rem;
+  border-radius: 5rem;
+  background-color: var(--color-blue-600);
+  color: var(--color-white);
+  font-size: 1.8rem;
+  transition: all 0.3s;
+  filter: grayscale(1);
+}
+
+.tab--active {
+  box-shadow: 0 4px 8px rgb(0, 0, 0, 0.2);
+  transform: translateY(-50%);
+  filter: grayscale(0);
 }
 
 .form {
@@ -112,7 +150,13 @@ ul {
   flex-direction: column;
   justify-items: start;
   gap: 3.2rem;
-  flex-basis: 40rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  display: none;
+}
+
+.form.form--show {
+  display: flex;
 }
 
 .btn-input-container {
@@ -159,6 +203,9 @@ ul {
 
 .password-container input {
   flex-basis: 100%;
+}
+.pass-hidden {
+  display: none;
 }
 
 .btn-pass {
@@ -214,6 +261,23 @@ ul {
 .toast-success {
   padding: 1.2rem 2.4rem;
   border-left: 3px solid var(--color-green-500);
+}
+
+.buttons-edit {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 2.4rem;
+}
+.btn-copy,
+.btn-edit {
+  flex-basis: 50%;
+  font-weight: 500;
+}
+
+.hide-buttons,
+.hide-get-btn {
+  display: none;
 }
 
 /* Responsive */

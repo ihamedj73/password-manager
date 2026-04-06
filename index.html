@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="src/styles/style.css" />
+    <script defer type="module" src="src/js/script.js"></script>
     <title>Password manager</title>
-    <link rel="stylesheet" href="styles/style.css" />
   </head>
   <body>
     <header class="header">
@@ -12,40 +13,89 @@
     </header>
     <main>
       <div class="form-container">
-        <form class="form">
+        <!-- Change form tabs -->
+        <div class="tabs">
+          <button
+            class="btn tabs__create-account tab--active"
+            data-action="create"
+          >
+            create account
+          </button>
+          <button class="btn tabs__get-edit-account" data-action="get-edit">
+            get / edit account
+          </button>
+        </div>
+
+        <!-- Create account form -->
+        <form class="form form--create form--show">
           <div class="input-container">
-            <label for="account" class="label"
-              >Account
-              <span class="lable-info">Email, Phone, username</span></label
+            <label for="name_create" class="label"
+              >Email, Phone, Username</label
             >
-            <input type="text" id="account" class="input" />
+            <input type="text" id="name_create" class="input" />
+          </div>
+
+          <div class="input-container">
+            <label for="website_create" class="label">Website</label>
+            <input type="text" id="website_create" class="input" />
           </div>
 
           <div class="btn-input-container">
             <div class="input-container">
-              <label for="website" class="label">Website</label>
-              <input type="text" id="website" class="input" />
-            </div>
-            <button class="btn btn-secondary" id="search">
-              Search your account
-            </button>
-          </div>
-          <div class="btn-input-container">
-            <div class="input-container">
-              <label for="password" class="label">Password</label>
+              <label for="password_create" class="label">Password</label>
               <div class="password-container">
-                <input type="password" id="password" class="input" />
-                <button class="btn btn-pass">🔒</button>
+                <input type="password" id="password_create" class="input" />
+                <button class="btn btn-pass" id="create-toggle-pass">🔒</button>
               </div>
             </div>
-            <button class="btn btn-secondary" id="generate-password">
+            <button class="btn btn-secondary" id="create-gen-pass">
               Generate Password
             </button>
           </div>
 
-          <button class="btn btn-primary" id="save-account">
-            Save New Account
+          <button class="btn btn-primary" id="btn-create-account">
+            Create New Account
           </button>
+        </form>
+
+        <!-- Get and Edit form -->
+        <form class="form form--get-edit">
+          <div class="input-container">
+            <label for="name_get_edit" class="label"
+              >Email, Phone, Username</label
+            >
+            <input type="text" id="name_get_edit" class="input" />
+          </div>
+
+          <div class="input-container">
+            <label for="website_get_edit" class="label">Website</label>
+            <input type="text" id="website_get_edit" class="input" />
+          </div>
+
+          <!-- Password container Hidden when retrieving account -->
+          <div class="btn-input-container pass-hidden" id="edit-pass-container">
+            <div class="input-container">
+              <label for="password_edit" class="label">Password</label>
+              <div class="password-container">
+                <input type="password" id="password_edit" class="input" />
+                <button class="btn btn-pass" id="edit-toggle-pass">🔒</button>
+              </div>
+            </div>
+            <button class="btn btn-secondary" id="edit-gen-pass">
+              Generate Password
+            </button>
+          </div>
+          <button class="btn btn-primary" id="btn-get-account">
+            Get Account
+          </button>
+          <div class="buttons-edit hide-buttons">
+            <button class="btn btn-primary btn-copy" id="btn-copy-password">
+              Copy
+            </button>
+            <button class="btn btn-secondary btn-edit" id="btn-edit-account">
+              Edit
+            </button>
+          </div>
         </form>
       </div>
 
@@ -54,7 +104,5 @@
         <div id="toast-content"></div>
       </div>
     </main>
-
-    <script src="js/script.js"></script>
   </body>
 </html>
