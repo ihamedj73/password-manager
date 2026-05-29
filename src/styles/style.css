@@ -296,6 +296,14 @@ ul {
   .form-container {
     max-width: 70rem;
   }
+
+  .tabs__create-account {
+    padding: 0.6rem 1.2rem;
+  }
+
+  .tabs__get-edit-account {
+    padding: 0.6rem 1.2rem;
+  }
 }
 @media (max-width: 46em) {
   .title {
@@ -303,6 +311,18 @@ ul {
   }
   .form-container {
     max-width: 50rem;
+  }
+
+  .tabs {
+    width: 40rem;
+  }
+
+  .tabs__create-account {
+    font-size: 1.6rem;
+  }
+
+  .tabs__get-edit-account {
+    font-size: 1.6rem;
   }
 }
 @media (max-width: 33em) {
@@ -327,5 +347,8 @@ ul {
 @media (max-width: 27em) {
   .form-container {
     margin: 0 2.4rem;
+  }
+  .tabs {
+    gap: 0.8rem;
   }
 }
